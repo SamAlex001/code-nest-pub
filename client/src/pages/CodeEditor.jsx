@@ -15,9 +15,10 @@ const CodeEditor = () => {
   const [fontFamily, setFontFamily] = useState('Fira Code, monospace')
   const [language, setLanguage] = useState('javascript');
   
-  // Mobile state
+  // Responsive state
   const [activeTab, setActiveTab] = useState('editor');
   const [isMobile, setIsMobile] = useState(false);
+  const [isTablet, setIsTablet] = useState(false);
 
   // Load mobile tab state from localStorage
   useEffect(() => {
@@ -31,16 +32,20 @@ const CodeEditor = () => {
     }
   }, []);
 
-  // Handle viewport changes
+  // Handle viewport changes with better breakpoints
   useEffect(() => {
-    const checkMobile = () => {
-      const mobile = window.innerWidth < 640;
+    const checkViewport = () => {
+      const width = window.innerWidth;
+      const mobile = width < 768;
+      const tablet = width >= 768 && width < 1024;
+      
       setIsMobile(mobile);
+      setIsTablet(tablet);
     };
 
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
+    checkViewport();
+    window.addEventListener('resize', checkViewport);
+    return () => window.removeEventListener('resize', checkViewport);
   }, []);
 
   // Persist mobile tab selection
@@ -60,10 +65,9 @@ const CodeEditor = () => {
 
   // Get current boilerplate when language changes
   useEffect(() => {
-    if (!editorValue) {
-      setEditorValue(LANGUAGE_BOILERPLATES[language.toLowerCase()] || "// No boilerplate available");
-    }
-  }, [language, editorValue]);
+    const boilerplate = LANGUAGE_BOILERPLATES[language.toLowerCase()] || "// No boilerplate available";
+    setEditorValue(boilerplate);
+  }, [language]);
 
   const EditorComponent = (
     <div className="h-full flex flex-col">

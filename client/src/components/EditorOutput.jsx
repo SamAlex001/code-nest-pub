@@ -57,40 +57,42 @@ const EditorOutput = ({ code = '', language = 'javascript' }) => {
     return (
         <div className="h-full flex flex-col bg-gray-900 text-white">
             {/* Header */}
-            <div className="bg-gray-800 border-b border-gray-700 px-4 py-3 flex items-center justify-between">
+            <div className="bg-gray-800 border-b border-gray-700 px-2 sm:px-4 py-2 sm:py-3 flex items-center justify-between">
                 <div className="flex items-center space-x-2">
-                    <Terminal className="h-5 w-5 text-gray-400" />
-                    <span className="text-sm font-medium text-gray-300">Output</span>
+                    <Terminal className="h-4 w-4 sm:h-5 sm:w-5 text-gray-400" />
+                    <span className="text-xs sm:text-sm font-medium text-gray-300">Output</span>
                     {hasRun && !error && (
-                        <CheckCircle className="h-4 w-4 text-green-500" />
+                        <CheckCircle className="h-3 w-3 sm:h-4 sm:w-4 text-green-500" />
                     )}
                     {error && (
-                        <AlertCircle className="h-4 w-4 text-red-500" />
+                        <AlertCircle className="h-3 w-3 sm:h-4 sm:w-4 text-red-500" />
                     )}
                 </div>
 
-                <div className="flex items-center space-x-2">
+                <div className="flex items-center space-x-1 sm:space-x-2">
                     {isRunning ? (
                         <button
                             onClick={stopExecution}
-                            className="flex items-center space-x-2 px-3 py-1.5 bg-red-600 hover:bg-red-700 
-                       text-white text-sm font-medium rounded-md transition-colors duration-200
-                       focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 focus:ring-offset-gray-800"
+                            className="flex items-center space-x-1 sm:space-x-2 px-2 sm:px-3 py-1.5 bg-red-600 hover:bg-red-700 
+                       text-white text-xs sm:text-sm font-medium rounded-md transition-colors duration-200
+                       focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 focus:ring-offset-gray-800
+                       touch-manipulation"
                         >
                             <Square className="h-3 w-3" />
-                            <span>Stop</span>
+                            <span className="hidden xs:inline">Stop</span>
                         </button>
                     ) : (
                         <button
                             onClick={executeCode}
                             disabled={!code.trim()}
-                            className="flex items-center space-x-2 px-3 py-1.5 bg-green-600 hover:bg-green-700 
-                       disabled:bg-gray-600 disabled:cursor-not-allowed text-white text-sm font-medium 
+                            className="flex items-center space-x-1 sm:space-x-2 px-2 sm:px-3 py-1.5 bg-green-600 hover:bg-green-700 
+                       disabled:bg-gray-600 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-medium 
                        rounded-md transition-colors duration-200 focus:outline-none focus:ring-2 
-                       focus:ring-green-500 focus:ring-offset-2 focus:ring-offset-gray-800"
+                       focus:ring-green-500 focus:ring-offset-2 focus:ring-offset-gray-800
+                       touch-manipulation"
                         >
                             <Play className="h-3 w-3" />
-                            <span>Run</span>
+                            <span className="hidden xs:inline">Run</span>
                         </button>
                     )}
                 </div>
