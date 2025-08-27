@@ -53,12 +53,13 @@ const EditorOptions = ({
 
 
     const languages = [
-        { language: "javascript", label: "Javascript" },
-        { language: "python", label: "Python" },
-        { language: "java", label: "Java" },
-        { language: "csharp", label: "C#" },
-        { language: "cpp", label: "C++" }
+        { language: "javascript", label: "JavaScript (Node.js)", id: 63, version: "12.14.0" },
+        { language: "python", label: "Python", id: 71, version: "3.8.1" },
+        { language: "java", label: "Java (OpenJDK)", id: 62, version: "13.0.1" },
+        { language: "csharp", label: "C#", id: 51, version: "Mono 6.6.0.161" },
+        { language: "cpp", label: "C++ (GCC)", id: 54, version: "9.2.0" }
     ];
+
 
     const fontSizes = [
         { value: 18, label: "18px" },
@@ -74,32 +75,6 @@ const EditorOptions = ({
         { value: "hc-black", label: "High Contrast Dark", icon: "⚫" },
         { value: "hc-light", label: "High Contrast Light", icon: "⚪" }
     ];
-
-    const SelectField = ({ icon: Icon, label, id, defaultValue, onChange, options, className = "" }) => (
-        <div className={`flex items-center space-x-2 ${className}`}>
-            {Icon && <Icon className="h-4 w-4 text-gray-400 flex-shrink-0 lg:hidden" />}
-            <label htmlFor={id} className="hidden lg:block text-xs sm:text-sm text-gray-300 font-medium whitespace-nowrap">
-                {label}:
-            </label>
-            <select
-                name={id}
-                id={id}
-                defaultValue={defaultValue}
-                onChange={onChange}
-                className="bg-gray-700 text-gray-200 border border-gray-600 rounded-md px-2 py-1.5 text-xs sm:text-sm
-                         focus:ring-1 focus:ring-blue-500 focus:border-transparent transition-all duration-200
-                         hover:bg-gray-600 cursor-pointer min-w-0 flex-shrink touch-manipulation outline-0"
-            >
-                {options.map((option, index) => (
-                    <option key={index} value={option.value || option}>
-                        {option.label || (typeof option === 'string' ?
-                            (option.includes(',') ? option.split(',')[0] : option.charAt(0).toUpperCase() + option.slice(1))
-                            : option)}
-                    </option>
-                ))}
-            </select>
-        </div>
-    );
 
     return (
         <div className="bg-gray-800 border-b border-gray-700 px-2 sm:px-4 py-2 sm:py-3">
@@ -351,7 +326,7 @@ const EditorOptions = ({
                                         }}
                                     >
                                         {languages.map((language, index) => (
-                                            <MenuItem key={index} value={language.language}>{language.label}</MenuItem>
+                                            <MenuItem key={index} value={language.language}>{language.label} <span className="text-gray-400 text-xs">({language.version})</span></MenuItem>
                                         ))}
                                     </Select>
                                 </FormControl>
