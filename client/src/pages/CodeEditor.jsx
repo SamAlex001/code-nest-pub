@@ -14,11 +14,11 @@ const CodeEditor = () => {
   const [fontSize, setFontSize] = useState(20)
   const [fontFamily, setFontFamily] = useState('Fira Code, monospace')
   const [language, setLanguage] = useState('javascript');
-  
+
   // Responsive state
   const [activeTab, setActiveTab] = useState('editor');
   const [isMobile, setIsMobile] = useState(false);
-  const [isTablet, setIsTablet] = useState(false);
+  // const [isTablet, setIsTablet] = useState(false);
 
   // Load mobile tab state from localStorage
   useEffect(() => {
@@ -37,10 +37,10 @@ const CodeEditor = () => {
     const checkViewport = () => {
       const width = window.innerWidth;
       const mobile = width < 768;
-      const tablet = width >= 768 && width < 1024;
-      
+      // const tablet = width >= 768 && width < 1024;
+
       setIsMobile(mobile);
-      setIsTablet(tablet);
+      // setIsTablet(tablet);
     };
 
     checkViewport();
@@ -65,7 +65,8 @@ const CodeEditor = () => {
 
   // Get current boilerplate when language changes
   useEffect(() => {
-    const boilerplate = LANGUAGE_BOILERPLATES[language.toLowerCase()] || "// No boilerplate available";
+    const langobj = LANGUAGE_BOILERPLATES.find((ev) => ev.name === language.toLowerCase());
+    const boilerplate = langobj ? langobj.boilerplate : "// No boilerplate available";
     setEditorValue(boilerplate);
   }, [language]);
 
@@ -101,12 +102,16 @@ const CodeEditor = () => {
     <div className="h-screen flex flex-col bg-gray-900">
       <Header />
       <EditorOptions
+        theme={theme}
         setTheme={setTheme}
+        fontSize={fontSize}
         setFontSize={setFontSize}
+        fontFamily={fontFamily}
         setFontFamily={setFontFamily}
+        language={language}
         setLanguage={setLanguage}
       />
-      
+
       <div className="flex-1 overflow-hidden">
         {isMobile ? (
           // Mobile: Tabbed interface

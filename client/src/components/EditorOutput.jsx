@@ -1,11 +1,20 @@
 import React, { useState } from 'react';
 import { Play, Square, AlertCircle, CheckCircle, Terminal } from 'lucide-react';
+import { LANGUAGE_BOILERPLATES } from '../constants';
+
 
 const EditorOutput = ({ code = '', language = 'javascript' }) => {
     const [output, setOutput] = useState('');
     const [isRunning, setIsRunning] = useState(false);
     const [error, setError] = useState('');
     const [hasRun, setHasRun] = useState(false);
+    const langobj = LANGUAGE_BOILERPLATES.find(ev => ev.name === language.toLowerCase());
+    const lang_name = langobj ? langobj.name : undefined;
+    const lang_id = langobj ? langobj.language_id : undefined;
+    const APP_URL = import.meta.env.VITE_APP_URL;
+    console.log(lang_name)
+    // console.log(lang_id)
+
 
     // Simulate code execution
     const executeCode = async () => {
@@ -15,33 +24,19 @@ const EditorOutput = ({ code = '', language = 'javascript' }) => {
         setHasRun(true);
 
         try {
-            // Simulate execution delay
-            await new Promise(resolve => setTimeout(resolve, 1000));
+            const response = await fetch(`${APP_URL}/post`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ 
+                    source_code : code,
+                    language_id : lang_id,
+                    stdin : "",
+                 })
+            })
 
-            // Simple JavaScript execution simulation
-            if (language === 'javascript') {
-                // Capture console.log outputs
-                const logs = [];
-                const originalLog = console.log;
-                console.log = (...args) => {
-                    logs.push(args.map(arg =>
-                        typeof arg === 'object' ? JSON.stringify(arg, null, 2) : String(arg)
-                    ).join(' '));
-                };
-
-                try {
-                    // Execute the code in a safe way (in a real app, this would be done server-side)
-                    eval(code);
-                    setOutput(logs.length > 0 ? logs.join('\n') : 'Code executed successfully (no output)');
-                } catch (err) {
-                    setError(err.message);
-                } finally {
-                    console.log = originalLog;
-                }
-            } else {
-                // For other languages, show a placeholder
-                setOutput(`Simulated output for ${language}:\nHello, World!\nCode executed successfully!`);
-            }
+            console.log(response)
         } catch (err) {
             setError('Execution failed: ' + err.message);
         } finally {
@@ -74,25 +69,23 @@ const EditorOutput = ({ code = '', language = 'javascript' }) => {
                         <button
                             onClick={stopExecution}
                             className="flex items-center space-x-1 sm:space-x-2 px-2 sm:px-3 py-1.5 bg-red-600 hover:bg-red-700 
-                       text-white text-xs sm:text-sm font-medium rounded-md transition-colors duration-200
-                       focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 focus:ring-offset-gray-800
+                       text-white text-xs sm:text-sm font-medium rounded-md transition-colors duration-200 cursor-pointer
+                       focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-1 focus:ring-offset-gray-800
                        touch-manipulation"
                         >
                             <Square className="h-3 w-3" />
-                            <span className="hidden xs:inline">Stop</span>
                         </button>
                     ) : (
                         <button
                             onClick={executeCode}
-                            disabled={!code.trim()}
+                            disabled={!code}
                             className="flex items-center space-x-1 sm:space-x-2 px-2 sm:px-3 py-1.5 bg-green-600 hover:bg-green-700 
-                       disabled:bg-gray-600 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-medium 
-                       rounded-md transition-colors duration-200 focus:outline-none focus:ring-2 
+                       disabled:bg-gray-600 cursor-pointer text-white text-xs sm:text-sm font-medium 
+                       rounded-md transition-colors duration-200 focus:outline-none focus:ring-1 
                        focus:ring-green-500 focus:ring-offset-2 focus:ring-offset-gray-800
                        touch-manipulation"
                         >
                             <Play className="h-3 w-3" />
-                            <span className="hidden xs:inline">Run</span>
                         </button>
                     )}
                 </div>

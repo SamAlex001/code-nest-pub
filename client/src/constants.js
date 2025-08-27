@@ -1,35 +1,50 @@
-export const LANGUAGE_BOILERPLATES = {
-    javascript: `// JavaScript Boilerplate
+export const LANGUAGE_BOILERPLATES = [
+  {
+    name: "javascript",
+    language_id: 63,
+    boilerplate: `// JavaScript Boilerplate
 function main() {
   console.log("Hello, World!");
 }
 
-main();`,
-
-    python: `# Python Boilerplate
+main();`
+  },
+  {
+    name: "python",
+    language_id: 71,
+    boilerplate: `# Python Boilerplate
 def main():
     print("Hello, World!")
 
 if __name__ == "__main__":
-    main()`,
-
-    java: `// Java Boilerplate
+    main()`
+  },
+  {
+    name: "java",
+    language_id: 62,
+    boilerplate: `// Java Boilerplate
 public class Main {
     public static void main(String[] args) {
         System.out.println("Hello, World!");
     }
-}`,
-
-    csharp: `// C# Boilerplate
+}`
+  },
+  {
+    name: "csharp",
+    language_id: 51,
+    boilerplate: `// C# Boilerplate
 using System;
 
 class Program {
     static void Main(string[] args) {
         Console.WriteLine("Hello, World!");
     }
-}`,
-
-    cpp: `// C++ Boilerplate
+}`
+  },
+  {
+    name: "cpp",
+    language_id: 54,
+    boilerplate: `// C++ Boilerplate
 #include <iostream>
 using namespace std;
 
@@ -37,4 +52,5 @@ int main() {
     cout << "Hello, World!" << endl;
     return 0;
 }`
-};
+  }
+];

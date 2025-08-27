@@ -1,7 +1,16 @@
 import React, { useState, useEffect } from 'react';
-import { Settings, Palette, Type, Code, Monitor, ChevronDown, Menu } from 'lucide-react';
+import { Settings, ChevronDown, Menu } from 'lucide-react';
+import Select from '@mui/material/Select';
+import MenuItem from '@mui/material/MenuItem';
+import InputLabel from '@mui/material/InputLabel';
+import FormControl from '@mui/material/FormControl';
 
-const EditorOptions = ({ setTheme, setFontSize, setFontFamily, setLanguage }) => {
+const EditorOptions = ({
+    language, setLanguage,
+    theme, setTheme,
+    fontSize, setFontSize,
+    fontFamily, setFontFamily }) => {
+
     const [isCollapsed, setIsCollapsed] = useState(false);
     const [isMobile, setIsMobile] = useState(false);
 
@@ -34,16 +43,30 @@ const EditorOptions = ({ setTheme, setFontSize, setFontFamily, setLanguage }) =>
         setLanguage(e.target.value);
     }
 
-    const fontFamily = [
-        "Fira Code, monospace",
-        "JetBrains Mono, monospace",
-        "Source Code Pro, monospace",
-        "Cascadia Code, monospace",
-        "Consolas, monospace",
+    const fontFamilies = [
+        { value: "Fira Code, monospace", label: "Fira Code" },
+        { value: "JetBrains Mono, monospace", label: "JetBrains Mono" },
+        { value: "Source Code Pro, monospace", label: "Source Code Pro" },
+        { value: "Cascadia Code, monospace", label: "Cascadia Code" },
+        { value: "Consolas, monospace", label: "Consolas" }
     ];
 
-    const language = ["javascript", "python", "java", "csharp", "cpp"];
-    const fontSize = [18, 20, 22, 24, 26, 28, 32, 38];
+
+    const languages = [
+        { language: "javascript", label: "Javascript" },
+        { language: "python", label: "Python" },
+        { language: "java", label: "Java" },
+        { language: "csharp", label: "C#" },
+        { language: "cpp", label: "C++" }
+    ];
+
+    const fontSizes = [
+        { value: 18, label: "18px" },
+        { value: 20, label: "20px" },
+        { value: 22, label: "22px" },
+        { value: 24, label: "24px" },
+        { value: 26, label: "26px" }
+    ];
 
     const themes = [
         { value: "vs-dark", label: "VS Dark", icon: "🌙" },
@@ -54,23 +77,23 @@ const EditorOptions = ({ setTheme, setFontSize, setFontFamily, setLanguage }) =>
 
     const SelectField = ({ icon: Icon, label, id, defaultValue, onChange, options, className = "" }) => (
         <div className={`flex items-center space-x-2 ${className}`}>
-            <Icon className="h-4 w-4 text-gray-400 flex-shrink-0" />
-            <label htmlFor={id} className="text-xs sm:text-sm text-gray-300 font-medium whitespace-nowrap">
+            {Icon && <Icon className="h-4 w-4 text-gray-400 flex-shrink-0 lg:hidden" />}
+            <label htmlFor={id} className="hidden lg:block text-xs sm:text-sm text-gray-300 font-medium whitespace-nowrap">
                 {label}:
             </label>
-            <select 
-                name={id} 
-                id={id} 
+            <select
+                name={id}
+                id={id}
                 defaultValue={defaultValue}
                 onChange={onChange}
                 className="bg-gray-700 text-gray-200 border border-gray-600 rounded-md px-2 py-1.5 text-xs sm:text-sm
-                         focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200
-                         hover:bg-gray-600 cursor-pointer min-w-0 flex-shrink touch-manipulation"
+                         focus:ring-1 focus:ring-blue-500 focus:border-transparent transition-all duration-200
+                         hover:bg-gray-600 cursor-pointer min-w-0 flex-shrink touch-manipulation outline-0"
             >
                 {options.map((option, index) => (
                     <option key={index} value={option.value || option}>
-                        {option.label || (typeof option === 'string' ? 
-                            (option.includes(',') ? option.split(',')[0] : option.charAt(0).toUpperCase() + option.slice(1)) 
+                        {option.label || (typeof option === 'string' ?
+                            (option.includes(',') ? option.split(',')[0] : option.charAt(0).toUpperCase() + option.slice(1))
                             : option)}
                     </option>
                 ))}
@@ -80,7 +103,7 @@ const EditorOptions = ({ setTheme, setFontSize, setFontFamily, setLanguage }) =>
 
     return (
         <div className="bg-gray-800 border-b border-gray-700 px-2 sm:px-4 py-2 sm:py-3">
-            <div className="max-w-7xl mx-auto">
+            <div className="max-w-7xl mx-auto lg:flex lg:flex-row lg:items-center lg:justify-start lg:gap-[20px]">
                 {/* Mobile/Tablet Header */}
                 <div className="flex items-center justify-between">
                     <div className="flex items-center space-x-2 sm:space-x-3">
@@ -99,95 +122,368 @@ const EditorOptions = ({ setTheme, setFontSize, setFontFamily, setLanguage }) =>
                             aria-label={isCollapsed ? 'Show editor options' : 'Hide editor options'}
                         >
                             <Menu className="h-4 w-4" />
-                            <ChevronDown className={`h-3 w-3 transition-transform duration-200 ${
-                                isCollapsed ? 'rotate-0' : 'rotate-180'
-                            }`} />
+                            <ChevronDown className={`h-3 w-3 transition-transform duration-200 ${isCollapsed ? 'rotate-0' : 'rotate-180'
+                                }`} />
                         </button>
                     )}
                 </div>
 
                 {/* Controls */}
-                <div className={`transition-all duration-300 ease-in-out ${
-                    isMobile && isCollapsed ? 'max-h-0 opacity-0 overflow-hidden' : 'max-h-96 opacity-100'
-                }`}>
+                <div className={`transition-all duration-300 ease-in-out ${isMobile && isCollapsed ? 'max-h-0 opacity-0 overflow-hidden' : 'max-h-96 opacity-100'
+                    }`}>
                     <div className={`${isMobile ? 'mt-3 space-y-3' : 'mt-0'}`}>
                         {isMobile ? (
                             // Mobile: Stacked layout
                             <div className="grid grid-cols-1 gap-3">
                                 <div className="grid grid-cols-2 gap-3">
-                                    <SelectField
-                                        icon={Palette}
-                                        label="Theme"
-                                        id="editor-theme"
-                                        defaultValue="vs-dark"
-                                        onChange={handleThemeChange}
-                                        options={themes}
-                                    />
-                                    <SelectField
-                                        icon={Code}
-                                        label="Language"
-                                        id="editor-language"
-                                        defaultValue="javascript"
-                                        onChange={handleLanguageChange}
-                                        options={language}
-                                    />
+                                    <FormControl sx={{ minWidth: 100 }}>
+                                        <InputLabel id="editor-language-label"
+                                            sx={{ color: "white", "&.Mui-focused": { color: "white" } }}
+                                        >Language</InputLabel>
+                                        <Select
+                                            labelId="editor-language-label"
+                                            id="editor-language-select"
+                                            value={language}
+                                            label="Language"
+                                            onChange={handleLanguageChange}
+                                            sx={{
+                                                "& .MuiOutlinedInput-notchedOutline": {
+                                                    borderColor: "#d6d4d4",             // default
+                                                },
+                                                "&:hover .MuiOutlinedInput-notchedOutline": {
+                                                    borderColor: "lightblue",         // on hover
+                                                },
+                                                "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+                                                    borderColor: "dodgerblue",        // on focus
+                                                },
+                                                color: "white", "& .MuiSelect-icon": {
+                                                    color: "white"
+                                                },
+                                                "& .MuiOutlinedInput-input": {
+                                                    padding: "8px 14px",   // top/bottom, left/right
+                                                },
+                                                minHeight: "36px"
+                                            }}
+                                            MenuProps={{
+                                                PaperProps: {
+                                                    sx: {
+                                                        bgcolor: "#252525",        // background of the dropdown
+                                                        color: "white",          // text color inside dropdown
+                                                    }
+                                                }
+                                            }}
+                                        >
+                                            {languages.map((language, index) => (
+                                                <MenuItem key={index} value={language.language}>{language.label}</MenuItem>
+                                            ))}
+                                        </Select>
+                                    </FormControl>
+
+                                    <FormControl>
+                                        <InputLabel id="editor-fontsize-label"
+                                            sx={{ color: "white", "&.Mui-focused": { color: "white" } }}
+                                        >Font Size</InputLabel>
+                                        <Select
+                                            labelId="editor-fontsize-label"
+                                            id="editor-fontsize-select"
+                                            value={fontSize}
+                                            label="Font Size"
+                                            onChange={handleFontSizeChange}
+                                            sx={{
+                                                "& .MuiOutlinedInput-notchedOutline": {
+                                                    borderColor: "#d6d4d4",             // default
+                                                },
+                                                "&:hover .MuiOutlinedInput-notchedOutline": {
+                                                    borderColor: "lightblue",         // on hover
+                                                },
+                                                "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+                                                    borderColor: "dodgerblue",        // on focus
+                                                },
+                                                color: "white", "& .MuiSelect-icon": {
+                                                    color: "white"
+                                                },
+                                                "& .MuiOutlinedInput-input": {
+                                                    padding: "8px 14px",   // top/bottom, left/right
+                                                },
+                                                minHeight: "36px"
+                                            }}
+                                            MenuProps={{
+                                                PaperProps: {
+                                                    sx: {
+                                                        bgcolor: "#252525",        // background of the dropdown
+                                                        color: "white",          // text color inside dropdown
+                                                    }
+                                                }
+                                            }}
+                                        >
+                                            {fontSizes.map((fsize, index) => (
+                                                <MenuItem key={index} value={fsize.value}>{fsize.label}</MenuItem>
+                                            ))}
+                                        </Select>
+                                    </FormControl>
                                 </div>
                                 <div className="grid grid-cols-2 gap-3">
-                                    <SelectField
-                                        icon={Type}
-                                        label="Size"
-                                        id="editor-fontSize"
-                                        defaultValue={20}
-                                        onChange={handleFontSizeChange}
-                                        options={fontSize.map(size => ({ value: size, label: `${size}px` }))}
-                                    />
-                                    <SelectField
-                                        icon={Monitor}
-                                        label="Font"
-                                        id="editor-fontFamily"
-                                        defaultValue="Fira Code, monospace"
-                                        onChange={handleFontFamilyChange}
-                                        options={fontFamily}
-                                    />
+                                    <FormControl>
+                                        <InputLabel id="editor-fontFamily-label"
+                                            sx={{ color: "white", "&.Mui-focused": { color: "white" } }}
+                                        >Font Family</InputLabel>
+                                        <Select
+                                            labelId="editor-fontFamily-label"
+                                            id="editor-fontFamily-select"
+                                            value={fontFamily}
+                                            label="Font Family"
+                                            onChange={handleFontFamilyChange}
+                                            sx={{
+                                                "& .MuiOutlinedInput-notchedOutline": {
+                                                    borderColor: "#d6d4d4",             // default
+                                                },
+                                                "&:hover .MuiOutlinedInput-notchedOutline": {
+                                                    borderColor: "lightblue",         // on hover
+                                                },
+                                                "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+                                                    borderColor: "dodgerblue",        // on focus
+                                                },
+                                                color: "white", "& .MuiSelect-icon": {
+                                                    color: "white"
+                                                },
+                                                "& .MuiOutlinedInput-input": {
+                                                    padding: "8px 14px",   // top/bottom, left/right
+                                                },
+                                                minHeight: "36px"
+                                            }}
+                                            MenuProps={{
+                                                PaperProps: {
+                                                    sx: {
+                                                        bgcolor: "#252525",        // background of the dropdown
+                                                        color: "white",          // text color inside dropdown
+                                                    }
+                                                }
+                                            }}
+                                        >
+                                            {fontFamilies.map((fontfam, index) => (
+                                                <MenuItem key={index} value={fontfam.value}>{fontfam.label}</MenuItem>
+                                            ))}
+                                        </Select>
+                                    </FormControl>
+
+                                    <FormControl>
+                                        <InputLabel id="editor-theme-label"
+                                            sx={{ color: "white", "&.Mui-focused": { color: "white" } }}
+                                        >Theme</InputLabel>
+                                        <Select
+                                            labelId="editor-theme-label"
+                                            id="editor-theme-select"
+                                            value={theme}
+                                            label="Theme"
+                                            onChange={handleThemeChange}
+                                            sx={{
+                                                "& .MuiOutlinedInput-notchedOutline": {
+                                                    borderColor: "white",             // default
+                                                },
+                                                "&:hover .MuiOutlinedInput-notchedOutline": {
+                                                    borderColor: "lightblue",         // on hover
+                                                },
+                                                "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+                                                    borderColor: "dodgerblue",        // on focus
+                                                },
+                                                color: "white", "& .MuiSelect-icon": {
+                                                    color: "white"
+                                                },
+                                                "& .MuiOutlinedInput-input": {
+                                                    padding: "8px 14px",   // top/bottom, left/right
+                                                },
+                                                minHeight: "36px"
+                                            }}
+                                            MenuProps={{
+                                                PaperProps: {
+                                                    sx: {
+                                                        bgcolor: "#252525",        // background of the dropdown
+                                                        color: "white",          // text color inside dropdown
+                                                    }
+                                                }
+                                            }}
+                                        >
+                                            {themes.map((themes, index) => (
+                                                <MenuItem key={index} value={themes.value}>{themes.label}</MenuItem>
+                                            ))}
+                                        </Select>
+                                    </FormControl>
                                 </div>
                             </div>
                         ) : (
                             // Desktop/Tablet: Horizontal layout
-                            <div className="flex items-center justify-end space-x-3 lg:space-x-6 mt-2 lg:mt-0">
-                                <SelectField
-                                    icon={Palette}
-                                    label="Theme"
-                                    id="editor-theme"
-                                    defaultValue="vs-dark"
-                                    onChange={handleThemeChange}
-                                    options={themes}
-                                    className="hidden lg:flex"
-                                />
-                                <SelectField
-                                    icon={Type}
-                                    label="Size"
-                                    id="editor-fontSize"
-                                    defaultValue={20}
-                                    onChange={handleFontSizeChange}
-                                    options={fontSize.map(size => ({ value: size, label: `${size}px` }))}
-                                />
-                                <SelectField
-                                    icon={Monitor}
-                                    label="Font"
-                                    id="editor-fontFamily"
-                                    defaultValue="Fira Code, monospace"
-                                    onChange={handleFontFamilyChange}
-                                    options={fontFamily}
-                                    className="hidden md:flex"
-                                />
-                                <SelectField
-                                    icon={Code}
-                                    label="Language"
-                                    id="editor-language"
-                                    defaultValue="javascript"
-                                    onChange={handleLanguageChange}
-                                    options={language}
-                                />
+                            <div className="space-x-3 lg:space-x-6 mt-2 lg:mt-2 lg:flex lg:flex-row lg:gap-[40px] md:mt-[20px] md:flex md:flex-row md:gap-[20px] ">
+                                <FormControl sx={{ minWidth: 100 }}>
+                                    <InputLabel id="editor-language-label"
+                                        sx={{ color: "white", "&.Mui-focused": { color: "white" } }}
+                                    >Language</InputLabel>
+                                    <Select
+                                        labelId="editor-language-label"
+                                        id="editor-language-select"
+                                        value={language}
+                                        label="Language"
+                                        onChange={handleLanguageChange}
+                                        sx={{
+                                            "& .MuiOutlinedInput-notchedOutline": {
+                                                borderColor: "#d6d4d4",             // default
+                                            },
+                                            "&:hover .MuiOutlinedInput-notchedOutline": {
+                                                borderColor: "lightblue",         // on hover
+                                            },
+                                            "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+                                                borderColor: "dodgerblue",        // on focus
+                                            },
+                                            color: "white", "& .MuiSelect-icon": {
+                                                color: "white"
+                                            },
+                                            "& .MuiOutlinedInput-input": {
+                                                padding: "8px 14px",   // top/bottom, left/right
+                                            },
+                                            minHeight: "36px"
+                                        }}
+                                        MenuProps={{
+                                            PaperProps: {
+                                                sx: {
+                                                    bgcolor: "#252525",        // background of the dropdown
+                                                    color: "white",          // text color inside dropdown
+                                                }
+                                            }
+                                        }}
+                                    >
+                                        {languages.map((language, index) => (
+                                            <MenuItem key={index} value={language.language}>{language.label}</MenuItem>
+                                        ))}
+                                    </Select>
+                                </FormControl>
+
+                                <FormControl>
+                                    <InputLabel id="editor-fontsize-label"
+                                        sx={{ color: "white", "&.Mui-focused": { color: "white" } }}
+                                    >Font Size</InputLabel>
+                                    <Select
+                                        labelId="editor-fontsize-label"
+                                        id="editor-fontsize-select"
+                                        value={fontSize}
+                                        label="Font Size"
+                                        onChange={handleFontSizeChange}
+                                        sx={{
+                                            "& .MuiOutlinedInput-notchedOutline": {
+                                                borderColor: "#d6d4d4",             // default
+                                            },
+                                            "&:hover .MuiOutlinedInput-notchedOutline": {
+                                                borderColor: "lightblue",         // on hover
+                                            },
+                                            "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+                                                borderColor: "dodgerblue",        // on focus
+                                            },
+                                            color: "white", "& .MuiSelect-icon": {
+                                                color: "white"
+                                            },
+                                            "& .MuiOutlinedInput-input": {
+                                                padding: "8px 14px",   // top/bottom, left/right
+                                            },
+                                            minHeight: "36px"
+                                        }}
+                                        MenuProps={{
+                                            PaperProps: {
+                                                sx: {
+                                                    bgcolor: "#252525",        // background of the dropdown
+                                                    color: "white",          // text color inside dropdown
+                                                }
+                                            }
+                                        }}
+                                    >
+                                        {fontSizes.map((fsize, index) => (
+                                            <MenuItem key={index} value={fsize.value}>{fsize.label}</MenuItem>
+                                        ))}
+                                    </Select>
+                                </FormControl>
+
+                                <FormControl>
+                                    <InputLabel id="editor-fontFamily-label"
+                                        sx={{ color: "white", "&.Mui-focused": { color: "white" } }}
+                                    >Font Family</InputLabel>
+                                    <Select
+                                        labelId="editor-fontFamily-label"
+                                        id="editor-fontFamily-select"
+                                        value={fontFamily}
+                                        label="Font Family"
+                                        onChange={handleFontFamilyChange}
+                                        sx={{
+                                            "& .MuiOutlinedInput-notchedOutline": {
+                                                borderColor: "#d6d4d4",             // default
+                                            },
+                                            "&:hover .MuiOutlinedInput-notchedOutline": {
+                                                borderColor: "lightblue",         // on hover
+                                            },
+                                            "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+                                                borderColor: "dodgerblue",        // on focus
+                                            },
+                                            color: "white", "& .MuiSelect-icon": {
+                                                color: "white"
+                                            },
+                                            "& .MuiOutlinedInput-input": {
+                                                padding: "8px 14px",   // top/bottom, left/right
+                                            },
+                                            minHeight: "36px"
+                                        }}
+                                        MenuProps={{
+                                            PaperProps: {
+                                                sx: {
+                                                    bgcolor: "#252525",        // background of the dropdown
+                                                    color: "white",          // text color inside dropdown
+                                                }
+                                            }
+                                        }}
+                                    >
+                                        {fontFamilies.map((fontfam, index) => (
+                                            <MenuItem key={index} value={fontfam.value}>{fontfam.label}</MenuItem>
+                                        ))}
+                                    </Select>
+                                </FormControl>
+
+                                <FormControl>
+                                    <InputLabel id="editor-theme-label"
+                                        sx={{ color: "white", "&.Mui-focused": { color: "white" } }}
+                                    >Theme</InputLabel>
+                                    <Select
+                                        labelId="editor-theme-label"
+                                        id="editor-theme-select"
+                                        value={theme}
+                                        label="Theme"
+                                        onChange={handleThemeChange}
+                                        sx={{
+                                            "& .MuiOutlinedInput-notchedOutline": {
+                                                borderColor: "#d6d4d4",             // default
+                                            },
+                                            "&:hover .MuiOutlinedInput-notchedOutline": {
+                                                borderColor: "lightblue",         // on hover
+                                            },
+                                            "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+                                                borderColor: "dodgerblue",        // on focus
+                                            },
+                                            color: "white", "& .MuiSelect-icon": {
+                                                color: "white"
+                                            },
+                                            "& .MuiOutlinedInput-input": {
+                                                padding: "8px 14px",   // top/bottom, left/right
+                                            },
+                                            minHeight: "36px"        // ensures smaller height
+                                        }}
+                                        MenuProps={{
+                                            PaperProps: {
+                                                sx: {
+                                                    bgcolor: "#252525",        // background of the dropdown
+                                                    color: "white",          // text color inside dropdown
+                                                }
+                                            }
+                                        }}
+                                    >
+                                        {themes.map((themes, index) => (
+                                            <MenuItem key={index} value={themes.value}>{themes.label}</MenuItem>
+                                        ))}
+                                    </Select>
+                                </FormControl>
                             </div>
                         )}
                     </div>
