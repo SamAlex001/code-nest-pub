@@ -3,16 +3,16 @@ import { Play, Square, AlertCircle, CheckCircle, Terminal } from 'lucide-react';
 import { LANGUAGE_BOILERPLATES } from '../constants';
 
 
-const EditorOutput = ({ code = '', language = 'javascript' }) => {
+const EditorOutput = ({ code = '', language = 'javascript', stdin }) => {
     const [output, setOutput] = useState('');
     const [isRunning, setIsRunning] = useState(false);
     const [error, setError] = useState('');
     const [hasRun, setHasRun] = useState(false);
     const langobj = LANGUAGE_BOILERPLATES.find(ev => ev.name === language.toLowerCase());
-    const lang_name = langobj ? langobj.name : undefined;
+    // const lang_name = langobj ? langobj.name : undefined;
     const lang_id = langobj ? langobj.language_id : undefined;
     const APP_URL = import.meta.env.VITE_APP_URL;
-    console.log(lang_name)
+    // console.log(lang_name)
     // console.log(lang_id)
 
 
@@ -24,21 +24,33 @@ const EditorOutput = ({ code = '', language = 'javascript' }) => {
         setHasRun(true);
 
         try {
-            const response = await fetch(`${APP_URL}/post`, {
+            const response = await fetch(`${APP_URL}/execution`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
                 },
-                body: JSON.stringify({ 
-                    source_code : code,
-                    language_id : lang_id,
-                    stdin : "",
-                 })
+                body: JSON.stringify({
+                    source_code: code,
+                    language_id: lang_id,
+                    stdin: stdin || "",
+                })
             })
 
-            console.log(response)
+            const data = await response.json();
+
+            console.log(data) // Test the data from server
+
+            if (data.stdout) {
+                setOutput(data.stdout)
+            } else if (data.stderr) {
+                setError(data.stderr)
+            } else if (data.compile_output) {
+                setError(data.compile_output);
+            } else {
+                setError("Unknown error occurred");
+            }
         } catch (err) {
-            setError('Execution failed: ' + err.message);
+            setError('Server error: ' + err.message);
         } finally {
             setIsRunning(false);
         }
