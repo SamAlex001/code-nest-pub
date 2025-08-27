@@ -70,6 +70,15 @@ const CodeEditor = () => {
     setEditorValue(boilerplate);
   }, [language]);
 
+  useEffect(() => {
+    // Disable page scroll
+    document.body.style.overflow = "hidden";
+    return () => {
+      // Re-enable scroll when leaving
+      document.body.style.overflow = "auto";
+    };
+  }, []);
+
   const EditorComponent = (
     <div className="h-full flex flex-col">
       <Editor
