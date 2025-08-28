@@ -1,6 +1,8 @@
 # CodeNest Code Editor
 
-CodeNest is a modern, lightweight, and feature-rich code editor designed for developers of all levels. With a focus on speed, extensibility, and a seamless user experience, CodeNest empowers you to write, edit, and execute code efficiently across multiple programming languages.
+CodeNest is a modern, lightweight, and feature-rich code editor designed for developers of all levels. With a focus on speed, extensibility, and a seamless user experience. CodeNest empowers you to write, edit, and execute code efficiently across multiple programming languages.
+
+> Stay productive, stay creative, and let CodeNest simplify your coding journey.
 
 ## Features
 
