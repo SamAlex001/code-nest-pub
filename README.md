@@ -35,6 +35,7 @@ CodeNest is a modern, lightweight, and feature-rich code editor designed for dev
     git clone https://github.com/SamAlex001/code-nest.git
     cd codenest
     ```
+    
 2. Install dependencies:
 - *client*
    ```bash
@@ -46,10 +47,15 @@ CodeNest is a modern, lightweight, and feature-rich code editor designed for dev
     cd api
     npm install 
     ```
-    
+
+3. Start the client side
+   ```bash
+    npm run dev
+    ```
+
 4. Start the development server:
     ```bash
-    npm run dev
+    nodemon server.js
     ```
 
 ## Usage
