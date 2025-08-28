@@ -27,8 +27,8 @@ CodeNest is a modern, lightweight, and feature-rich code editor designed for dev
 
 ### Prerequisites
 
-- Node.js (v14 or higher)
-- npm or yarn
+- [Node.js](https://nodejs.org/) (v16 or higher)
+- [npm](https://www.npmjs.com/) or [yarn](https://yarnpkg.com/)
 
 ### Steps
 
@@ -60,10 +60,78 @@ CodeNest is a modern, lightweight, and feature-rich code editor designed for dev
     nodemon server.js
     ```
 
+### Build for Production
+
+```sh
+npm run build
+# or
+yarn build
+```
+
+### Preview Production Build
+
+```sh
+npm run preview
+# or
+yarn preview
+```
+
+---
+
+### Project Structure
+
+```
+code-editor/
+├── api/                      # Express backend for code execution
+│   ├── server.js
+│   ├── package.json
+│   └── .env
+├── client/                   # React frontend
+│   ├── public/
+│   │   └── index.html
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   │   ├── EditorOutput.jsx
+│   │   │   └── EditorOptions.jsx
+│   │   ├── pages/
+│   │   │   └── CodeEditor.jsx
+│   │   ├── App.jsx
+│   │   ├── main.jsx
+│   │   └── constants.js
+│   ├── package.json
+│   └── vite.config.js
+├── .gitignore
+├── README.md
+```
+
+---
+
+## Technologies Used
+
+- React
+- Vite
+- Tailwind CSS
+- Material UI
+- Monaco Editor
+- Lucide Icons
+- Express.js
+- Axios
+- Judge0 API
+- ESLint
+
+---
+
 ## Usage
 
 - Open the editor in your browser or as a desktop app (if packaged).
 - That's it, just start coding.
+
+## Accessibility
+
+The project provides basic accessibility features such as semantic HTML, some ARIA labels, keyboard navigation for main controls, and theme support, but does not yet offer comprehensive accessibility coverage.
+
+---
 
 ## Contributing
 
