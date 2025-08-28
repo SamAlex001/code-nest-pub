@@ -6,20 +6,20 @@ CodeNest is a modern, lightweight, and feature-rich code editor designed for dev
 
 ## Features
 
-- **Multi-language Support:** Syntax highlighting and code intelligence for popular languages including Python, JavaScript, Java, C++, and more.
-- **Intuitive User Interface:** Clean, customizable UI with light and dark themes.
-- **Auto-completion & IntelliSense:** Smart code completion, parameter hints, and documentation popups.
-- **Error Checking & Linting:** On-the-fly error detection and code linting for improved code quality.
-- **Split View & Multi-tab Support:** Work on multiple files and projects simultaneously.
+- ``Multi-language Support`` Syntax highlighting and code intelligence for popular languages including Python, JavaScript, Java, C++, and more.
+- ``Intuitive User Interface`` Clean, customizable UI with light and dark themes.
+- ``Auto-completion & IntelliSense`` Smart code completion, parameter hints, and documentation popups.
+- ``Error Checking & Linting`` On-the-fly error detection and code linting for improved code quality.
+- ``Split View & Multi-tab Support`` Work on multiple files and projects simultaneously.
 
 ---
 
 ### Upcoming Features
 
-- **Real-time Collaboration:** Collaborate with teammates in real-time with built-in sharing and editing features.
-- **Integrated Terminal:** Access a powerful terminal within the editor for running commands and scripts.
-- **Version Control Integration:** Seamless integration with Git for source control and version management.
-- **Customizable Keybindings:** Personalize shortcuts to match your workflow.
+- ``Real-time Collaboration`` Collaborate with teammates in real-time with built-in sharing and editing features.
+- ``Integrated Terminal`` Access a powerful terminal within the editor for running commands and scripts.
+- ``Version Control Integration`` Seamless integration with Git for source control and version management.
+- ``Customizable Keybindings`` Personalize shortcuts to match your workflow.
 
 ---
 
