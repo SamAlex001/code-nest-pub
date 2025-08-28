@@ -12,7 +12,7 @@ CodeNest is a modern, lightweight, and feature-rich code editor designed for dev
 
 ---
 
-### (Possible) Upcoming Features
+### Upcoming Features
 
 - **Real-time Collaboration:** Collaborate with teammates in real-time with built-in sharing and editing features.
 - **Integrated Terminal:** Access a powerful terminal within the editor for running commands and scripts.
@@ -37,18 +37,21 @@ CodeNest is a modern, lightweight, and feature-rich code editor designed for dev
     ```
 2. Install dependencies:
     ```bash
+    cd client
     npm install
+
+    cd api
+    npm install 
     ```
 3. Start the development server:
     ```bash
-    npm start
+    npm run dev
     ```
 
 ## Usage
 
 - Open the editor in your browser or as a desktop app (if packaged).
 - That's it, just start coding.
-- Use the command palette (`Ctrl+Shift+P`) for quick actions.
 
 ## Contributing
 
