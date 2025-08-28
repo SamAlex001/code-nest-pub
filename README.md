@@ -10,7 +10,7 @@ CodeNest is a modern, lightweight, and feature-rich code editor designed for dev
 - ``Intuitive User Interface`` Clean, customizable UI with light and dark themes.
 - ``Auto-completion & IntelliSense`` Smart code completion, parameter hints, and documentation popups.
 - ``Error Checking & Linting`` On-the-fly error detection and code linting for improved code quality.
-- ``Split View & Multi-tab Support`` Work on multiple files and projects simultaneously.
+- ``Responsive Multi-Tab Support`` Easily switch between multiple files on mobile with a smooth tabbed interface.
 
 ---
 
