@@ -36,14 +36,18 @@ CodeNest is a modern, lightweight, and feature-rich code editor designed for dev
     cd codenest
     ```
 2. Install dependencies:
-    ```bash
+- *client*
+   ```bash
     cd client
     npm install
-
+    ```
+- *api*
+    ```bash
     cd api
     npm install 
     ```
-3. Start the development server:
+    
+4. Start the development server:
     ```bash
     npm run dev
     ```
