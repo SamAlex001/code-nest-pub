@@ -38,7 +38,7 @@ const EditorOutput = ({ code = '', language = 'javascript', stdin }) => {
 
             const data = await response.json();
 
-            console.log(data) // Test the data from server
+            // console.log(data) // Test the data from server
 
             if (data.stdout) {
                 setOutput(data.stdout)
