@@ -35,7 +35,7 @@ CodeNest is a modern, lightweight, and feature-rich code editor designed for dev
 1. Clone the repository:
     ```bash
     git clone https://github.com/SamAlex001/code-nest-pub.git
-    cd codenest
+    cd code-nest-pub
     ```
     
 2. Install dependencies:
@@ -81,7 +81,7 @@ yarn preview
 ### Project Structure
 
 ```
-code-editor/
+code-nest-pub/
 ├── api/                      # Express backend for code execution
 │   ├── server.js
 │   ├── package.json
